@@ -8,7 +8,7 @@
     "Default": "On by default",
     "DefaultHint": "Whether the checkbox in the roll dialog starts checked. Rolls without a dialog use this as well.",
     "Condition": "Activation Formula",
-    "ConditionHint": "The conditional is offered only if this is not zero, such as @resources.panache.value > 0. Leave empty to always offer it.",
+    "ConditionHint": "The conditional is offered only if this is not zero, such as gt(@resources.panache.value, 0). Leave empty to always offer it.",
     "Modifiers": "Modifiers",
     "FormulaHint": "@source is the item granting this conditional, such as @source.level for a buff's level.",
     "AddModifier": "Add Modifier",

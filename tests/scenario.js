@@ -58,7 +58,8 @@ await (async () => {
     await add("Broken", { ...save, formula: "(3 +" });
     await add("Dice", { ...save, formula: "1d6" });
     await add("Off", { ...save, formula: "77" }, { default: false });
-    await add("Unavailable", { ...save, formula: "88" }, { condition: "@abilities.str.mod > 10" });
+    await add("Available", { ...save, formula: "66" }, { condition: "gt(@abilities.str.mod, 3)" });
+    await add("Unavailable", { ...save, formula: "88" }, { condition: "gt(@abilities.str.mod, 10)" });
     await add("Reflex", { target: "save", subTarget: "ref", formula: "99" });
 
     await rolls.save(options());
@@ -67,7 +68,7 @@ await (async () => {
     check("Penalties stack", will.includes("3[Penalty]"), will);
     check("Broken formula does not affect others", will.includes("1d6[Dice]"), will);
     check("Off by default", !will.includes("77"), will);
-    check("Activation formula", !will.includes("88"), will);
+    check("Activation formula", will.includes("66[Available]") && !will.includes("88"), will);
     check("Sub-target", !will.includes("99"), will);
     check("Note", game.messages.contents.at(-1).system.notes.generic?.some((n) => n.text.includes("inline-roll")));
 
@@ -75,7 +76,7 @@ await (async () => {
     await wait(1000);
     const dialog = [...foundry.applications.instances.values()].find((app) => app.element.querySelector(".pf1c-choices"));
     const labels = [...dialog.element.querySelectorAll(".pf1c-choices label")];
-    check("Dialog lists available conditionals", labels.length === 7, labels.map((l) => l.innerText));
+    check("Dialog lists available conditionals", labels.length === 8, labels.map((l) => l.innerText));
     for (const label of labels) if (/Off|Dice/.test(label.innerText)) label.querySelector("input").click();
     dialog.element.querySelector("button[data-action='normal'], footer button").click();
     await pending;

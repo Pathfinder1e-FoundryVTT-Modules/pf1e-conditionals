@@ -54,8 +54,8 @@ Don't add a conditional for those, or the bonus counts twice.
 A conditional is switched on or off as a whole, with all its modifiers.
 
 "On by default" decides whether the checkbox starts checked. Rolls that skip the dialog use it as well. The conditional
-is hidden while its activation formula is zero, so `@resources.panache.value > 0` offers it only while there is panache
-left.
+is hidden while its activation formula is zero, so `gt(@resources.panache.value, 0)` offers it only while there is
+panache left.
 
 "Applies To" can limit a conditional to the item itself. This covers the item's own actions and attacks created from it,
 even if the item is not active. Filters limit which actions the conditional is offered on, such as by weapon group or
