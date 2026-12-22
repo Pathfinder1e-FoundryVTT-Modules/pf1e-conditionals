@@ -1,4 +1,4 @@
-export const MODULE_ID = "pf1-conditionals";
+export const MODULE_ID = "pf1e-conditionals";
 
 /** Item flag holding conditionals, keyed by ID. */
 export const CONDITIONALS_FLAG = "conditionals";

@@ -3,7 +3,7 @@
  * Creates an actor and removes it again. Chat messages are left behind.
  */
 await (async () => {
-  const api = game.modules.get("pf1-conditionals").api;
+  const api = game.modules.get("pf1e-conditionals").api;
   const environment = game.modules.get("pf1-environmental-effects");
   const results = [];
   const check = (name, ok, info) => results.push({ name, ok: !!ok, info: ok ? "" : JSON.stringify(info) });

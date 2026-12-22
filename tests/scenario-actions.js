@@ -3,7 +3,7 @@
  * active. Creates an actor and removes it again. Chat messages are left behind.
  */
 await (async () => {
-  const MODULE = "pf1-conditionals";
+  const MODULE = "pf1e-conditionals";
   const api = game.modules.get(MODULE).api;
   const results = [];
   const check = (name, ok, info) => results.push({ name, ok: !!ok, info: ok ? "" : JSON.stringify(info) });
@@ -585,7 +585,7 @@ await (async () => {
     await reset();
 
     // Drag & drop
-    const convert = await import("/modules/pf1-conditionals/scripts/convert.mjs");
+    const convert = await import("/modules/pf1e-conditionals/scripts/convert.mjs");
     await add("Buff", "Drag", [
       { target: "attack", subTarget: "seq:1", formula: "1", type: "morale" },
       { target: "damage", subTarget: "haste", formula: "2", damageType: ["fire"], critical: "nonCrit" },

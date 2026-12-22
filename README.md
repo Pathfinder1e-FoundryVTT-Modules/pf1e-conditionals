@@ -14,7 +14,7 @@ The interface is available in English.
 You need Foundry VTT 14.370 or later, the Pathfinder 1e system 12.1 or later, and the libWrapper module.
 
 1. Put the module's folder into the `Data/modules` directory of your Foundry user data, or link it there. The folder
-   must be named `pf1-conditionals`.
+   must be named `pf1e-conditionals`.
 2. Restart Foundry if it was running.
 3. Open your world as a GM. In the Settings sidebar, open Module Management and enable PF1 Conditionals and libWrapper.
 
@@ -161,7 +161,7 @@ included as well. The tooltips list conditionals in a group of their own, along 
 ## Development
 
 Clone the repository into the `Data/modules` directory of your Foundry user data, or link it there. The folder must be
-named `pf1-conditionals`. Foundry loads the source files directly, so changes only need a reload. Changes to
+named `pf1e-conditionals`. Foundry loads the source files directly, so changes only need a reload. Changes to
 `module.json` need a restart of the world.
 
 The code that hooks into the system's internals is in `scripts/adapter.mjs`. `tests/scenario.js` tests d20 rolls and
@@ -174,7 +174,7 @@ with that version number and attaches `module.json` and `module.zip` to the rele
 
 ### API
 
-`game.modules.get("pf1-conditionals").api` has these members:
+`game.modules.get("pf1e-conditionals").api` has these members:
 
 - `getConditionals(item)` returns the conditionals of an item.
 - `createConditional(item, data)` adds one and returns its ID.
@@ -182,7 +182,7 @@ with that version number and attaches `module.json` and `module.zip` to the rele
   `{ target: "skill", id: "climb", ability: "str" }`, or on an action with `{ action }`.
 - `Conditional` is the data model.
 
-The hook `pf1-conditionals.collectSources` receives an actor and an array of items. Add items to the array to have them
+The hook `pf1e-conditionals.collectSources` receives an actor and an array of items. Add items to the array to have them
 grant conditionals to the actor.
 
 ## AI disclaimer
