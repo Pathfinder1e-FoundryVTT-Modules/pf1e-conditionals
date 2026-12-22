@@ -1,0 +1,29 @@
+{
+  "id": "pf1-conditionals",
+  "title": "PF1 Conditionals",
+  "description": "Conditional modifiers on any Pathfinder 1e item, offered on all rolls and actions they apply to.",
+  "version": "0.5.0",
+  "authors": [{ "name": "KitCat", "discord": "kitcat" }],
+  "compatibility": { "minimum": "14.370", "verified": "14" },
+  "relationships": {
+    "systems": [
+      { "id": "pf1", "type": "system", "compatibility": { "minimum": "12.1" } }
+    ],
+    "requires": [{ "id": "lib-wrapper", "type": "module" }],
+    "recommends": [
+      {
+        "id": "pf1-environmental-effects",
+        "type": "module",
+        "reason": "Its effects can carry conditionals as well."
+      }
+    ]
+  },
+  "flags": {
+    "hotReload": { "extensions": ["css", "hbs", "json"], "paths": ["styles", "templates", "lang"] }
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/module.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
+  "readme": "README.md",
+  "license": "LICENSE"
+}

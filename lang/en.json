@@ -1,0 +1,115 @@
+{
+  "PF1C": {
+    "Conditional": "Conditional",
+    "NewConditional": "New Conditional",
+    "Empty": "No conditionals",
+    "Delete": "Delete Conditional",
+    "DeleteConfirm": "Delete the conditional \"{name}\"? This cannot be undone.",
+    "Default": "On by default",
+    "DefaultHint": "Whether the checkbox in the roll dialog starts checked. Rolls without a dialog use this as well.",
+    "Condition": "Activation Formula",
+    "ConditionHint": "The conditional is offered only if this is not zero, such as @resources.panache.value > 0. Leave empty to always offer it.",
+    "Modifiers": "Modifiers",
+    "FormulaHint": "@source is the item granting this conditional, such as @source.level for a buff's level.",
+    "AddModifier": "Add Modifier",
+    "DeleteModifier": "Delete Modifier",
+    "Type": "Bonus Type",
+    "SubTarget": "Applies to",
+    "InvalidFormula": "{name}: the formula \"{formula}\" is invalid and was ignored.",
+    "NoTarget": "No target",
+    "Note": "Note",
+    "NoteHint": "Shown on the chat card if the conditional is used. Supports links and inline rolls.",
+    "AbilitySkills": "{ability}-based Skills",
+    "Target": {
+      "attack": "Attack",
+      "damage": "Damage",
+      "size": "Size (Damage)",
+      "dc": "Save DC",
+      "cl": "Caster Level",
+      "ammo": "Ammunition Use",
+      "fortune": "Fortune",
+      "misfortune": "Misfortune",
+      "skill": "Skill Checks",
+      "save": "Saving Throws",
+      "abilityCheck": "Ability Checks",
+      "init": "Initiative",
+      "babCheck": "BAB Checks",
+      "clCheck": "Caster Level Checks",
+      "concentration": "Concentration Checks",
+      "damageBase": "Replace Base Damage",
+      "damageMult": "Damage Multiplier"
+    },
+    "Skipped": "{count} modifiers could not be copied, as they only have a meaning on their action.",
+    "AttackNumber": "Attack #{number}",
+    "DamageType": "Damage Type",
+    "DamageTypeHint": "Damage types. Without any, the damage is of the same type as the attack's.",
+    "Scope": {
+      "label": "Applies To",
+      "actor": "All rolls and actions",
+      "self": "Only this item",
+      "hint": "\"Only this item\" covers the item's own actions and attacks created from it, even if it is not active. Such conditionals are not offered on d20 rolls."
+    },
+    "Filters": "Filters",
+    "FiltersHint": "Limits which attacks and other actions the conditional is offered on. If a filter has several entries, one of them has to match. Filters have no influence on d20 rolls.",
+    "Filter": {
+      "actionTypes": "Action Types",
+      "itemTypes": "Item Types",
+      "weaponGroups": "Weapon Groups",
+      "baseTypes": "Base Types",
+      "ammoTypes": "Ammunition Types",
+      "schools": "Spell Schools",
+      "descriptors": "Spell Descriptors"
+    },
+    "Critical": {
+      "attack": {
+        "normal": "Attack and confirmation",
+        "crit": "Confirmation only"
+      },
+      "damage": {
+        "normal": "Multiplied on a critical hit",
+        "nonCrit": "Not multiplied on a critical hit",
+        "crit": "Critical hit only"
+      }
+    },
+    "NotePosition": {
+      "label": "Note Position",
+      "footer": "Once per card",
+      "effect": "On each attack",
+      "hint": "For attacks and other actions. On d20 rolls the note is always shown once."
+    },
+    "Setting": {
+      "StackActions": {
+        "Name": "Apply stacking rules to conditionals on actions",
+        "Hint": "Attack bonuses of the same type from conditionals on an action do not add up, neither with each other nor with other bonuses. If disabled, they always add up as they do without this module. Conditionals granted by items always follow the stacking rules."
+      }
+    },
+    "Group": {
+      "Sequential": "By Order",
+      "Specific": "Specific Attacks"
+    },
+    "AllAttacks": "All Attacks",
+    "GrantedAttacks": "Own Extra Attacks",
+    "GrantedAttackLabel": "{name} #{number}",
+    "TargetHint": {
+      "extraAttack": "On full attacks",
+      "ammo": "Per attack, can be negative",
+      "fortune": "Roll twice, keep the higher d20",
+      "misfortune": "Roll twice, keep the lower d20",
+      "babSet": "Used instead of the attack's",
+      "sizeSet": "0 to 8, Medium is 4",
+      "damageBase": "Used instead of the first formula",
+      "damageMult": "2 doubles, 0.5 halves",
+      "critRange": "Results added to the threat range, so 1 turns 19–20 into 18–20. @threat is the number of results it has, so @threat doubles it."
+    },
+    "SpellCasterLevel": "Spell CL",
+    "Override": {
+      "add": "Add",
+      "set": "Replace"
+    },
+    "Multiply": {
+      "all": "All Damage",
+      "dice": "Damage Formulas Only"
+    },
+    "SeveralOverrides": "{target} is replaced by several conditionals. Only \"{name}\" is used."
+  }
+}

@@ -1,0 +1,32 @@
+<ol class="item-groups-list pf1c-section">
+  <ol class="item-list">
+    <li class="item-list-header change-header">
+      <h3>{{localize "PF1.Conditionals.many"}}</h3>
+      <div class="controls">
+        <a class="control {{#unless editable}}disabled{{/unless}}" data-pf1c="create" data-tooltip="PF1.Add">
+          <i class="fa-solid fa-plus" inert></i>
+        </a>
+      </div>
+    </li>
+
+    {{#each conditionals}}
+    <li class="pf1c-conditional" data-conditional-id="{{id}}" draggable="true">
+      <input type="checkbox" {{checked default}} {{disabled (not @root.editable)}} data-tooltip="PF1C.DefaultHint" aria-label="{{localize "PF1C.Default"}}">
+      <div class="pf1c-details">
+        <span class="pf1c-name">{{name}}{{#if self}} ({{localize "PF1C.Scope.self"}}){{/if}}</span>
+        {{#each details}}
+        <span class="pf1c-modifier">{{this}}</span>
+        {{/each}}
+      </div>
+      {{#if @root.editable}}
+      <div class="controls">
+        <a class="control" data-pf1c="edit" data-tooltip="PF1.Edit.Verb"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        <a class="control" data-pf1c="delete" data-tooltip="PF1C.Delete"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+      </div>
+      {{/if}}
+    </li>
+    {{else}}
+    <p class="info placeholder">{{localize "PF1C.Empty"}}</p>
+    {{/each}}
+  </ol>
+</ol>

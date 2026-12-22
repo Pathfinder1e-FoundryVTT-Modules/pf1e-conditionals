@@ -1,0 +1,105 @@
+<section class="scrollable">
+  <div class="form-group">
+    <label for="{{rootId}}-name">{{localize "PF1.Name"}}</label>
+    <div class="form-fields"><input id="{{rootId}}-name" type="text" name="name" value="{{conditional.name}}"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="{{rootId}}-default">{{localize "PF1C.Default"}}</label>
+    <div class="form-fields"><input id="{{rootId}}-default" type="checkbox" name="default" {{checked conditional.default}}></div>
+    <p class="hint">{{localize "PF1C.DefaultHint"}}</p>
+  </div>
+
+  <div class="form-group">
+    <label for="{{rootId}}-condition">{{localize "PF1C.Condition"}}</label>
+    <div class="form-fields"><input id="{{rootId}}-condition" class="formula" type="text" name="condition" value="{{conditional.condition}}"></div>
+    <p class="hint">{{localize "PF1C.ConditionHint"}}</p>
+  </div>
+
+  <div class="form-group">
+    <label for="{{rootId}}-scope">{{localize "PF1C.Scope.label"}}</label>
+    <div class="form-fields">
+      <select id="{{rootId}}-scope" name="scope">{{selectOptions scopes selected=conditional.scope localize=true}}</select>
+    </div>
+    <p class="hint">{{localize "PF1C.Scope.hint"}}</p>
+  </div>
+
+  <fieldset class="pf1c-modifiers">
+    <legend>{{localize "PF1C.Modifiers"}}</legend>
+    <p class="hint">{{localize "PF1C.FormulaHint"}}</p>
+    {{#each modifiers}}
+    <div class="pf1c-row" data-modifier-id="{{id}}">
+      {{#if hasFormula}}
+      <input class="formula" type="text" name="modifiers.{{id}}.formula" value="{{formula}}" placeholder="{{localize "PF1.Formula"}}" aria-label="{{localize "PF1.Formula"}}"{{#if formulaTooltip}} data-tooltip="{{formulaTooltip}}"{{/if}}>
+      {{/if}}
+      {{#if isTyped}}
+      <select name="modifiers.{{id}}.type" aria-label="{{localize "PF1C.Type"}}">
+        {{selectOptions @root.types selected=type localize=true}}
+      </select>
+      {{else}}
+      <span class="hint{{#unless hasFormula}} pf1c-wide{{/unless}}">{{localize hint}}</span>
+      {{/if}}
+      <select name="modifiers.{{id}}.target" aria-label="{{localize "PF1.Target.one"}}">
+        {{selectOptions @root.targets selected=target localize=true}}
+      </select>
+      {{#if subTargets}}
+      <select name="modifiers.{{id}}.subTarget" aria-label="{{localize "PF1C.SubTarget"}}">
+        {{selectOptions subTargets selected=subTarget localize=true}}
+      </select>
+      {{else}}
+      <span></span>
+      {{/if}}
+      {{#if @root.editable}}
+      <a data-action="deleteModifier" data-tooltip="PF1C.DeleteModifier"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+      {{else}}
+      <span></span>
+      {{/if}}
+      {{#if critical.choices}}
+      <select class="pf1c-critical" name="modifiers.{{id}}.critical" aria-label="{{localize "PF1.Critical.Label"}}">
+        {{selectOptions critical.choices selected=critical.value localize=true}}
+      </select>
+      {{/if}}
+      {{#if isDamage}}
+      <div class="pf1c-damage-types">
+        <multi-select name="modifiers.{{id}}.damageType" aria-label="{{localize "PF1C.DamageType"}}" data-tooltip="PF1C.DamageTypeHint">
+          {{selectOptions @root.damageTypes selected=damageType}}
+        </multi-select>
+      </div>
+      {{/if}}
+    </div>
+    {{/each}}
+    {{#if editable}}
+    <button type="button" data-action="addModifier"><i class="fa-solid fa-plus" inert></i> {{localize "PF1C.AddModifier"}}</button>
+    {{/if}}
+  </fieldset>
+
+  <details class="pf1c-filters" {{#if filtersOpen}}open{{/if}}>
+    <summary>{{localize "PF1C.Filters"}}</summary>
+    <p class="hint">{{localize "PF1C.FiltersHint"}}</p>
+    {{#each filters}}
+    <div class="form-group">
+      <label>{{localize label}}</label>
+      <div class="form-fields">
+        {{#if choices}}
+        <multi-select name="filters.{{id}}">{{selectOptions choices selected=value localize=true}}</multi-select>
+        {{else}}
+        <string-tags name="filters.{{id}}" value="{{value}}"></string-tags>
+        {{/if}}
+      </div>
+    </div>
+    {{/each}}
+  </details>
+
+  <fieldset>
+    <legend>{{localize "PF1C.Note"}}</legend>
+    <p class="hint">{{localize "PF1C.NoteHint"}}</p>
+    <textarea name="note" rows="3" aria-label="{{localize "PF1C.Note"}}">{{conditional.note}}</textarea>
+    <div class="form-group">
+      <label for="{{rootId}}-note-position">{{localize "PF1C.NotePosition.label"}}</label>
+      <div class="form-fields">
+        <select id="{{rootId}}-note-position" name="notePosition">{{selectOptions notePositions selected=conditional.notePosition localize=true}}</select>
+      </div>
+      <p class="hint">{{localize "PF1C.NotePosition.hint"}}</p>
+    </div>
+  </fieldset>
+</section>
